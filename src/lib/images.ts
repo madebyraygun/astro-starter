@@ -3,8 +3,10 @@ import type { ImageMetadata } from "astro";
 
 // Keystatic stores image paths like "/src/assets/uploads/foo.jpg"; resolve
 // them to importable modules so astro:assets can optimize them.
+// Keystatic keeps the uploaded file's extension as-is (photo.WEBP, IMG_1.Jpg),
+// and a file missing from this map ships as an unbuilt /src/ URL that 404s.
 const modules = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/assets/uploads/**/*.{jpg,jpeg,png,gif,webp,JPG,JPEG,PNG}"
+  "/src/assets/uploads/**/*.{[jJ][pP][gG],[jJ][pP][eE][gG],[pP][nN][gG],[gG][iI][fF],[wW][eE][bB][pP]}"
 );
 
 export interface Picture {

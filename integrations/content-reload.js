@@ -1,5 +1,10 @@
 import { fileURLToPath } from "node:url";
 
+// Mirror the glob extensions in src/lib/images.ts (scaffold/images-glob.test.js
+// fails when the two disagree).
+export const isGlobbedImage = (file) =>
+  file.includes("/src/assets/uploads/") && /\.(jpe?g|png|gif|webp)$/i.test(file);
+
 // Content lives outside Vite's module graph (the Keystatic reader does plain
 // filesystem reads), so saves in the admin don't trigger HMR. Watch the content
 // paths, invalidate the route cache, and push a full reload to the browser.
@@ -7,9 +12,6 @@ export default function contentReload() {
   // The asset glob in images.ts is evaluated once and cached, so a freshly
   // uploaded image isn't in the map until this module is re-evaluated.
   const imagesModulePath = fileURLToPath(new URL("../src/lib/images.ts", import.meta.url));
-  // Mirror the glob extensions in src/lib/images.ts.
-  const isGlobbedImage = (file) =>
-    file.includes("/src/assets/uploads/") && /\.(jpe?g|png|gif|webp)$/i.test(file);
 
   return {
     name: "pushpop-content-reload",
